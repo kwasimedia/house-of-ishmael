@@ -265,7 +265,7 @@ blockquote { margin: 0; }
 
 /* Harvest feature */
 .harvest { position: relative; min-height: min(92vh, 900px); display: flex; align-items: center; overflow: hidden; isolation: isolate; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #060a0c; }
-.harvest-image { position: absolute; inset: 0; z-index: -2; background: url("assets/images/interior.webp") center 48% / cover no-repeat; transform: scale(1.04); filter: saturate(.52) brightness(.7) contrast(1.06); }
+.harvest-image { position: absolute; inset: 0; z-index: -2; background: url("assets/images/interior-current.webp") center 48% / cover no-repeat; transform: scale(1.04); filter: saturate(.52) brightness(.7) contrast(1.06); }
 .harvest-overlay { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(5, 8, 10, .28) 0%, rgba(5, 8, 10, .79) 63%, #070b0d 100%); }
 .harvest .eyebrow { color: var(--ember-bright); }
 .harvest h2 { margin-bottom: 35px; font-size: clamp(3rem, 7vw, 6.7rem); }
@@ -277,8 +277,8 @@ blockquote { margin: 0; }
 .creature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .creature { position: relative; display: flex; flex-direction: column; min-height: 590px; overflow: hidden; border: 1px solid var(--line); background: #0a1013; }
 .creature-art { position: absolute; inset: 0; }
-.creature-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: .72; filter: grayscale(.5) contrast(1.15) brightness(.63); transition: transform 1.2s var(--ease), opacity .5s ease; }
-.creature:hover .creature-art img { transform: scale(1.045); opacity: .83; }
+.creature-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: .86; filter: grayscale(.15) contrast(1.1) brightness(.8); transition: transform 1.2s var(--ease), opacity .5s ease; }
+.creature:hover .creature-art img { transform: scale(1.045); opacity: .96; }
 .creature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 8, 10, .14) 0%, rgba(5, 8, 10, .18) 35%, rgba(5, 8, 10, .92) 80%, #080d10 100%); }
 .creature-crawler .creature-art img { object-position: 45% 42%; }
 .creature-harvester .creature-art img { object-position: center top; }
@@ -306,9 +306,9 @@ blockquote { margin: 0; }
 
 /* Gallery */
 .gallery { border-top: 1px solid var(--line); }
-.gallery-grid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.shot { position: relative; display: block; min-height: 220px; padding: 0; overflow: hidden; border: 1px solid var(--line); background: #0b1114; text-align: left; cursor: zoom-in; }
-.shot-large { grid-row: 1 / span 2; min-height: 570px; }
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.shot { position: relative; display: block; min-height: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); background: #0b1114; text-align: left; cursor: zoom-in; aspect-ratio: 16 / 10; }
+.shot-large { grid-column: 1 / -1; min-height: 0; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .86; transition: transform 1.2s var(--ease), opacity .4s ease; }
 .shot:hover img { transform: scale(1.045); opacity: 1; }
 .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(4, 7, 9, .94) 100%); pointer-events: none; }
@@ -434,8 +434,7 @@ blockquote { margin: 0; }
   .survivor-copy p { font-size: .93rem; }
   .survivor-stats { gap: 12px 18px; }
   .gallery-grid { display: flex; flex-direction: column; }
-  .shot, .shot-large { min-height: 250px; aspect-ratio: 1.25; flex: none; }
-  .shot-large { aspect-ratio: 1.1; }
+  .shot, .shot-large { min-height: 0; aspect-ratio: 16 / 10; flex: none; }
   .download-facts { grid-template-columns: repeat(2, 1fr); }
   .download-facts div:nth-child(3) { border-left: 1px solid var(--line); }
   .download-facts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
